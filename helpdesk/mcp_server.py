@@ -5,7 +5,7 @@ import psycopg
 from mcp.server.fastmcp import FastMCP
 from psycopg.rows import dict_row
 
-DB_URL = os.getenv("DATABASE_URL", "postgresql://helpdesk:helpdesk@localhost:5433/helpdesk")
+DB_URL = os.getenv("DATABASE_URL", "postgresql://helpdesk:helpdesk@localhost:5544/helpdesk")
 
 mcp = FastMCP("helpdesk-db")
 
