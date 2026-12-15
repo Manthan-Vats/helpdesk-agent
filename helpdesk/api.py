@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from helpdesk.agent import ask
@@ -12,4 +12,7 @@ class Question(BaseModel):
 
 @app.post("/ask")
 async def ask_endpoint(q: Question):
-    return {"answer": await ask(q.question)}
+    try:
+        return {"answer": await ask(q.question)}
+    except RuntimeError as e:
+        raise HTTPException(503, str(e))
