@@ -57,9 +57,12 @@ def get_llm():
     from langchain_google_genai import ChatGoogleGenerativeAI
 
     return ChatGoogleGenerativeAI(
-        model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash"),
+        model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         api_key=os.environ["GEMINI_API_KEY"],
         temperature=0,
+        # flash sometimes hangs on the free tier, better to fail than sit there
+        timeout=30,
+        max_retries=1,
     )
 
 

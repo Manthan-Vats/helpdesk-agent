@@ -1,7 +1,16 @@
 import asyncio
 import json
 
+import psycopg
+import pytest
+
 from helpdesk.agent import mcp_client
+from helpdesk.mcp_server import DB_URL
+
+try:
+    psycopg.connect(DB_URL, connect_timeout=3).close()
+except psycopg.OperationalError:
+    pytest.skip("postgres is not running, start it with docker compose up -d", allow_module_level=True)
 
 
 def raw_call(name, **args):

@@ -36,6 +36,7 @@ async def main():
         answer = await ask(q, graph)
         print(f"{i}. {q}\n{answer}\n")
         rows.append(f"| {i} | {cell(q)} | {kind} | {cell(answer)} |")
+        await asyncio.sleep(15)  # free tier allows 15 requests a minute
 
     table = "\n".join(rows)
     text = README.read_text(encoding="utf-8")
